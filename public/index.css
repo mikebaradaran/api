@@ -1,0 +1,224 @@
+/* -----------------------------------------------------------
+   GLOBAL LAYOUT
+----------------------------------------------------------- */
+
+.header {
+  background: black;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px; /* adds space left and right */
+}
+
+.main-layout {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.left-col {
+  flex: 1;
+}
+
+.right-col {
+  flex: 1;
+  max-width: 450px;
+}
+
+/* -----------------------------------------------------------
+   COMPONENTS
+----------------------------------------------------------- */
+
+.qaLogo {
+  width: 140px;
+  height: 80px;
+  padding: 1.5em 0 0 1.5em;
+}
+
+#course_title{
+  font-size: xx-large;
+  font-weight: bold;
+}
+
+#webcam {
+  font-size: 1.2em;
+}
+
+
+#timer_container {
+  background: darkslateblue;
+  padding-top: 5px;
+}
+
+.passwords {
+  background: lightyellow;
+  padding: 0.2em 0;
+}
+
+.passwords * {
+  margin-left: 1.5em;
+}
+
+.pcs {
+  background: lightcyan;
+}
+
+#pcs {
+  column-count: 4;
+}
+
+.notes {
+  width: 100%;
+}
+
+#txtArea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font-weight: bold;
+  font-size: x-large;
+}
+
+.afa,
+.students {
+  background: lightcyan;
+}
+
+.afa {
+  display: flex;
+  gap: 20px;
+  padding: 1em;
+  align-items: flex-start;
+}
+
+.students {
+  padding-left: 3em;
+}
+
+#studentMessages {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.messages {
+  width: 100%;
+}
+
+/* -----------------------------------------------------------
+   INTERACTIONS
+----------------------------------------------------------- */
+
+button {
+  border-radius: 7px;
+}
+
+button:hover {
+  box-shadow: 3px 3px 3px grey;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 2px 4px 3px grey;
+}
+
+li a {
+  text-decoration: none;
+}
+
+li a:hover {
+  color: black;
+  font-weight: bold;
+}
+
+#trainer {
+  font-size: 60%;
+  font-weight: bolder;
+  text-align: center;
+}
+
+
+/* -----------------------------------------------------------
+   RESPONSIVE DESIGN
+----------------------------------------------------------- */
+
+/* Tablet and below */
+@media (max-width: 900px) {
+  .main-layout {
+    flex-direction: column;
+  }
+
+  .right-col {
+    max-width: 100%;
+  }
+
+  #pcs {
+    column-count: 2;
+  }
+
+  #course_title {
+    font-size: 1.6rem;
+  }
+
+  #webcam {
+    font-size: 1rem;
+  }
+
+  #txtArea {
+    font-size: 1.2rem;
+  }
+
+  button {
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  #course_title, #trainer{
+    font-size: 1.2rem;
+  }
+
+
+  #webcam {
+    font-size: 0.9rem;
+  }
+
+  #txtArea {
+    font-size: 1rem;
+  }
+
+  button {
+    font-size: 0.8rem;
+  }
+
+  #pcs {
+    column-count: 1;
+  }
+
+  .afa {
+    flex-direction: column;
+    padding: 0.5em;
+  }
+
+  .students {
+    padding-left: 0;
+  }
+}
+
+.rotated {
+    transform: rotate(180deg);
+}
+.arrow {
+    display: inline-block;
+    transition: transform 0.2s;
+    transform-origin: center;
+}

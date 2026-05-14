@@ -1,5 +1,8 @@
 // server.js
-// var customers, orders, products;
+const customers = require(`./public/customers.json`); 
+const orders = require(`./public/orders.json`); 
+const products = require(`./public/products.json`); 
+// orders, products;
 
 const cors = require("cors");
 const express = require("express");
@@ -30,22 +33,23 @@ app.get("/", (req, res) => {
   res.render("index");
 });
 //------------------------- Data APIs --------------------
-const cache = {};
+// const cache = {};
 
-// Lazy load data
-function getData(name) {
-  if (!cache[name]) {
-    cache[name] = require(`./public/${name}.json`);
-  }
-  return cache[name];
-}
+// // Lazy load data
+// function getData(name) {
+//   if (!cache[name]) {
+//     cache[name] = require(`./public/${name}.json`);
+//   }
+//   return cache[name];
+// }
 
 app.get("/customers", (req, res) => {
-  res.send(getData("customers"));
+  // res.send(getData("customers"));
+  res.send(customers);
 });
 
 app.get("/customers/:id", (req, res) => {
-  const customers = getData("customers");
+  // const customers = getData("customers");
   const id = req.params.id.toLowerCase();
   const data = customers.filter(
     x => x.CustomerID.toLowerCase() === id
@@ -54,11 +58,12 @@ app.get("/customers/:id", (req, res) => {
 });
 
 app.get("/orders", (req, res) => {
-  res.send(getData("orders"));
+  // res.send(getData("orders"));
+  res.send(orders);
 });
 
 app.get("/orders/:id", (req, res) => {
-  const orders = getData("orders");
+  // const orders = getData("orders");
   const id = req.params.id.toLowerCase();
   const data = orders.filter(
     x => x.CustomerID.toLowerCase() === id
@@ -67,7 +72,8 @@ app.get("/orders/:id", (req, res) => {
 });
 
 app.get("/products", (req, res) => {
-  res.send(getData("products"));
+  // res.send(getData("products"));
+  res.send(products);
 });
 //------------------------- Data APIs --------------------
 

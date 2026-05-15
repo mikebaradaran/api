@@ -78,7 +78,8 @@ app.get("/products", (req, res) => {
 //------------------------- Data APIs --------------------
 
 server.listen(
-  { port: process.env.PORT, host: "0.0.0.0" },
+  //{ port: process.env.PORT, host: "0.0.0.0" },
+  { port: 3000, host: "0.0.0.0" },
   function (err, address) {
     if (err) {
       console.error(err);
